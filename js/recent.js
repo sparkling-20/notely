@@ -244,11 +244,16 @@ notesContainer?.addEventListener('click', async event => {
         }
 
         if (action === 'archive') {
-            await apiRequest(`/api/notes/${noteId}/archive`, {
+            await apiRequest(`/api/notes/${noteId}/${note.isArchived ? 'unarchive' : 'archive'}`, {
                 method: 'PATCH'
             });
 
-            showToast('Note archived.');
+            showToast(note.isArchived ? 'Note restored from archive.' : 'Note archived successfully.');
+            
+            // Reload notes to reflect the change
+            await loadNotes();
+            return; // Exit early to prevent duplicate reload
+        }
         }
 
         await loadNotes();

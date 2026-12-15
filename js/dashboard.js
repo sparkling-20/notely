@@ -389,7 +389,11 @@ notesContainer?.addEventListener('click', async event => {
                 method: 'PATCH'
             });
 
-            showToast(note.isArchived ? 'Note restored.' : 'Note archived.');
+            showToast(note.isArchived ? 'Note restored from archive.' : 'Note archived successfully.');
+            
+            // Reload notes to reflect the change
+            await loadNotes();
+            return; // Exit early to prevent duplicate reload
         }
 
         if (action === 'duplicate') {
