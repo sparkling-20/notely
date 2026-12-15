@@ -641,7 +641,7 @@ button {
     font-size: 60px;
     font-weight: 900;
     line-height: 1.08;
-    color: #000000;
+    color: #1a1d2e;
     margin-bottom: 28px;
     letter-spacing: -2.2px;
 }
@@ -657,9 +657,9 @@ button {
 .hero-description {
     font-size: 19px;
     line-height: 1.65;
-    color: #2c3545;
+    color: #3d4556;
     margin-bottom: 36px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .hero-cta {
@@ -697,8 +697,8 @@ button {
 
 .hero-tagline {
     font-size: 16px;
-    color: #5a6478;
-    font-weight: 500;
+    color: #4a5568;
+    font-weight: 600;
     margin: 0;
 }
 
@@ -826,8 +826,8 @@ button {
 .footer-simple p {
     margin: 0;
     font-size: 14px;
-    color: rgba(0, 0, 0, 0.65);
-    font-weight: 500;
+    color: rgba(0, 0, 0, 0.75);
+    font-weight: 600;
 }
 
 .footer-links {
@@ -837,7 +837,7 @@ button {
 
 .footer-links a {
     font-size: 14px;
-    color: rgba(0, 0, 0, 0.75);
+    color: rgba(0, 0, 0, 0.8);
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
@@ -2270,6 +2270,7 @@ button {
         margin-bottom: 20px;
         letter-spacing: -1.8px;
         line-height: 1.1;
+        color: #1a1d2e;
     }
 
     .hero-description {
@@ -2277,6 +2278,7 @@ button {
         line-height: 1.6;
         margin-bottom: 28px;
         color: #3d4556;
+        font-weight: 500;
     }
 
     .hero-description br {
@@ -2298,8 +2300,8 @@ button {
     .hero-tagline {
         font-size: 14px;
         text-align: center;
-        color: #5a6478;
-        font-weight: 500;
+        color: #4a5568;
+        font-weight: 600;
     }
 
     .note-visual {
@@ -2351,7 +2353,8 @@ button {
 
     .footer-simple p {
         font-size: 12px;
-        color: rgba(0, 0, 0, 0.65);
+        color: rgba(0, 0, 0, 0.8);
+        font-weight: 600;
     }
 
     .footer-links {
@@ -2364,7 +2367,7 @@ button {
     .footer-links a {
         font-size: 13px;
         font-weight: 600;
-        color: rgba(0, 0, 0, 0.75);
+        color: rgba(0, 0, 0, 0.85);
     }
 
     /* Other pages */
