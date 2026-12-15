@@ -1,115 +1,97 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Log in to your Noto account and access your notes.">
-
     <link rel="stylesheet" href="../css/style.css">
-
     <title>Log In | Noto</title>
 </head>
-
-<body>
-
+<body class="auth-page">
     <!-- Header -->
-    <header>
+    <header class="auth-header">
         <nav>
             <a href="index.html" class="logo">noto<span>.</span></a>
         </nav>
     </header>
 
     <!-- Main Content -->
-    <main>
-
-        <section class="login-section">
-
-            <div class="login-container">
-
-                <p class="welcome-text">WELCOME BACK</p>
-
-                <h1>Log In to <span>Noto</span></h1>
-
-                <p class="login-description">
-                    Access your notes and stay organised.
-                </p>
+    <main class="auth-main">
+        <section class="auth-layout">
+            <div class="auth-form-panel">
+                <!-- Form Heading -->
+                <div class="auth-form-heading">
+                    <span class="welcome-text">WELCOME BACK</span>
+                    <h1>Log In to <span>Noto</span></h1>
+                    <p>Access your notes and stay organised.</p>
+                </div>
 
                 <!-- Login Form -->
-                <form id="login-form">
-
+                <form id="login-form" novalidate>
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email address"
-                            autocomplete="email"
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Email Address" 
+                            autocomplete="email" 
                             required
                         >
                     </div>
 
                     <div class="form-group">
                         <label for="password">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            required
-                        >
+                        <div class="password-field">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Password" 
+                                autocomplete="current-password" 
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle" 
+                                data-target="password" 
+                                aria-label="Show password"
+                            ></button>
+                        </div>
                     </div>
 
-                    <!-- Remember Me -->
                     <div class="login-options">
-
-                        <label for="rememberMe">
-                            <input
-                                type="checkbox"
-                                id="rememberMe"
-                                name="rememberMe"
-                            >
+                        <label>
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
                             Remember me
                         </label>
-
+                        <a href="#" class="forgot-password">Forgot password?</a>
                     </div>
 
-                    <button type="submit" class="login-button">
-                        Log In
-                    </button>
-
+                    <button type="submit" id="login-submit">Log In</button>
                 </form>
 
-                <!-- Toast Notification Container -->
-                <div
-                    id="toast-container"
-                    aria-live="polite"
-                    aria-atomic="true">
-                </div>
+                <!-- Toast Container -->
+                <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-                <!-- Signup Link -->
-                <p class="signup-prompt">
-                    Don't have an account?
-                    <a href="signup.html">Create an Account</a>
-                </p>
+                <!-- Separator -->
+                <div class="auth-separator"><span>or</span></div>
 
-                <p class="login-footer">
-                    Your thoughts. Safe with you.
-                </p>
+                <!-- Switch to Signup -->
+                <p class="auth-switch">Don't have an account? <a href="signup.html">Create an Account</a></p>
 
+                <!-- Tagline -->
+                <p class="auth-tagline">Your thoughts. Safe with you.</p>
             </div>
-
         </section>
-
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="auth-footer">
         <p>&copy; 2026 Noto. All rights reserved.</p>
     </footer>
-<script src="../js/login.js"></script>
+
+    <!-- JavaScript -->
+    <script src="../js/login.js"></script>
 </body>
 </html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your Noto settings.">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Settings | Noto</title>
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <a href="dashboard.html" class="logo">noto<span>.</span></a>
+
+        <!-- Hamburger Menu Button -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboard-menu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <nav class="dashboard-menu" id="dashboard-menu" hidden>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#notes" data-filter="all">All Notes</a>
+            <a href="editor.html">Create New Note</a>
+            <a href="dashboard.html#notes" data-filter="recent">Recent Notes</a>
+            <a href="categories.html">Categories</a>
+            <a href="account.html">My Account</a>
+            <a href="settings.html">Settings</a>
+
+            <button
+                type="button"
+                class="logout-link"
+                id="logout-button"
+            >
+                Log Out
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Page Header -->
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-text">CUSTOMIZE YOUR EXPERIENCE</span>
+                <h1>Settings</h1>
+                <p>Configure your preferences and application settings.</p>
+            </div>
+        </section>
+
+        <!-- Settings Options -->
+        <section class="notes-section">
+            <div class="notes-header">
+                <div>
+                    <h2>Application Settings</h2>
+                    <p>Customize how Noto works for you.</p>
+                </div>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-card">
+                    <h3>Display Preferences</h3>
+                    <div class="setting-item">
+                        <label for="theme-select">
+                            <span>Theme</span>
+                            <small>Choose your preferred color theme</small>
+                        </label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">Auto (System)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="font-size-select">
+                            <span>Font Size</span>
+                            <small>Adjust text size for better readability</small>
+                        </label>
+                        <select id="font-size-select">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Notification Settings</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="notifications-enabled" checked>
+                            <span>Enable Notifications</span>
+                        </label>
+                        <small>Show notifications for important updates</small>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="email-notifications">
+                            <span>Email Notifications</span>
+                        </label>
+                        <small>Receive updates via email</small>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Editor Preferences</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="auto-save" checked>
+                            <span>Auto-save Notes</span>
+                        </label>
+                        <small>Automatically save changes while typing</small>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="spell-check" checked>
+                            <span>Spell Check</span>
+                        </label>
+                        <small>Check spelling as you type</small>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Privacy & Security</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="two-factor">
+                            <span>Two-Factor Authentication</span>
+                        </label>
+                        <small>Add an extra layer of security</small>
+                    </div>
+                    <div class="setting-item">
+                        <button type="button" class="action-button secondary">Export All Notes</button>
+                        <small>Download all your notes as backup</small>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button type="button" class="action-button primary" id="save-settings-btn">Save Settings</button>
+                    <button type="button" class="action-button secondary" id="reset-settings-btn">Reset to Defaults</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 <a href="index.html">Noto</a>. All rights reserved.</p>
+        <p>Your thoughts. Safe with you.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/settings.js"></script>
+</body>
+</html>

@@ -265,20 +265,74 @@ menuToggle?.addEventListener('click', () => {
     }
 });
 
-// Filter navigation
+// Handle menu navigation clicks
 dashboardMenu?.addEventListener('click', event => {
-    const link = event.target.closest('[data-filter]');
-
+    const link = event.target.closest('a');
+    
     if (!link) return;
 
-    event.preventDefault();
+    // Check if it's a filter link
+    const filter = link.dataset.filter;
+    if (filter) {
+        event.preventDefault();
+        currentFilter = filter;
+        displayNotes();
 
-    currentFilter = link.dataset.filter;
-    displayNotes();
+        // Scroll to notes section
+        const notesSection = document.getElementById('notes');
+        if (notesSection) {
+            notesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
 
-    dashboardMenu.hidden = true;
-    menuToggle?.setAttribute('aria-expanded', 'false');
+        dashboardMenu.hidden = true;
+        menuToggle?.setAttribute('aria-expanded', 'false');
+    } else {
+        // For other links, let them navigate normally
+        dashboardMenu.hidden = true;
+        menuToggle?.setAttribute('aria-expanded', 'false');
+    }
 });
+
+// Handle hash navigation on page load
+function handleHashNavigation() {
+    const hash = window.location.hash;
+    
+    if (hash === '#notes') {
+        const notesSection = document.getElementById('notes');
+        if (notesSection) {
+            setTimeout(() => {
+                notesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    } else if (hash === '#categories') {
+        const categoriesSection = document.getElementById('categories');
+        if (categoriesSection) {
+            categoriesSection.style.display = 'block';
+            setTimeout(() => {
+                categoriesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    } else if (hash === '#account') {
+        const accountSection = document.getElementById('account');
+        if (accountSection) {
+            accountSection.style.display = 'block';
+            setTimeout(() => {
+                accountSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    } else if (hash === '#settings') {
+        const settingsSection = document.getElementById('settings');
+        if (settingsSection) {
+            settingsSection.style.display = 'block';
+            setTimeout(() => {
+                settingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    }
+}
+
+// Handle hash changes
+window.addEventListener('hashchange', handleHashNavigation);
 
 // Note actions
 notesContainer?.addEventListener('click', async event => {
@@ -368,4 +422,6 @@ if (!getToken()) {
     window.location.href = 'login.html';
 } else {
     loadNotes();
+    // Handle hash navigation after notes are loaded
+    setTimeout(handleHashNavigation, 500);
 }

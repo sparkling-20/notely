@@ -3,55 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Create and save your notes with Noto.">
-
     <link rel="stylesheet" href="../css/style.css">
-
     <title>Create Note | Noto</title>
 </head>
-
-<body>
-
+<body class="editor-page">
     <!-- Header -->
     <header class="editor-header">
-
-        <a href="dashboard.html" class="logo">
-            noto<span>.</span>
+        <a href="dashboard.html" class="logo">noto<span>.</span></a>
+        <a href="dashboard.html" class="back-link" aria-label="Back to dashboard">
+            <span aria-hidden="true">←</span>
+            <span>Back to Dashboard</span>
         </a>
-
-        <a href="dashboard.html" class="back-link">
-            Back to Dashboard
-        </a>
-
     </header>
 
-    <!-- Main Content -->
+    <!-- Main Editor -->
     <main class="editor-main">
+        <!-- Toast Notification -->
+        <div
+            class="toast toast-success"
+            id="toast-container"
+            role="status"
+            aria-live="polite"
+            hidden
+        >
+            <span class="toast-icon">✓</span>
+
+            <div class="toast-message">
+                <strong id="toast-title">Note Saved Successfully!</strong>
+                <p id="toast-message">Your note has been saved.</p>
+            </div>
+
+            <button
+                type="button"
+                class="toast-close"
+                id="toast-close"
+                aria-label="Close notification"
+            >
+                ×
+            </button>
+        </div>
 
         <section class="editor-section">
-
-            <!-- Page Heading -->
+            <!-- Editor Heading -->
             <div class="editor-heading">
-
-                <p class="welcome-text">YOUR IDEAS MATTER</p>
-
-                <h1>Create a New Note</h1>
-
-                <p>
-                    Capture your thoughts and keep everything organised.
-                </p>
-
+                <div>
+                    <span class="welcome-text">YOUR IDEAS MATTER</span>
+                    <h1>Create a <span>New Note</span></h1>
+                    <p>Capture your thoughts and keep everything organised.</p>
+                </div>
             </div>
 
             <!-- Note Form -->
             <form id="note-form">
-
                 <!-- Note Title -->
-                <div class="form-group">
-
+                <div class="form-group editor-title-group">
                     <label for="title">Note Title</label>
-
                     <input
                         type="text"
                         id="title"
@@ -61,46 +68,38 @@
                         maxlength="150"
                         required
                     >
-
                 </div>
 
-                <!-- Category -->
-                <div class="form-group">
+                <!-- Category and Tags -->
+                <div class="editor-meta-grid">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            placeholder="e.g. Personal, Technology, Education"
+                        >
+                    </div>
 
-                    <label for="category">Category</label>
-
-                    <input
-                        type="text"
-                        id="category"
-                        name="category"
-                        placeholder="e.g. Personal, Technology, Education"
-                    >
-
-                </div>
-
-                <!-- Tags -->
-                <div class="form-group">
-
-                    <label for="tags">Tags</label>
-
-                    <input
-                        type="text"
-                        id="tags"
-                        name="tags"
-                        placeholder="Enter tags separated by commas"
-                    >
-
-                    <small>
-                        Separate multiple tags with commas.
-                    </small>
-
+                    <div class="form-group">
+                        <label for="tags">Tags</label>
+                        <input
+                            type="text"
+                            id="tags"
+                            name="tags"
+                            placeholder="Enter tags separated by commas"
+                        >
+                        <small>Separate multiple tags with commas.</small>
+                    </div>
                 </div>
 
                 <!-- Note Content -->
-                <div class="form-group">
-
-                    <label for="content">Your Note</label>
-
+                <div class="form-group editor-content-group">
+                    <div class="content-label-row">
+                        <label for="content">Your Note</label>
+                        <small id="content-count">0 words</small>
+                    </div>
                     <textarea
                         id="content"
                         name="content"
@@ -109,54 +108,26 @@
                         minlength="20"
                         required
                     ></textarea>
-
                 </div>
 
-                <!-- Form Buttons -->
+                <!-- Action Buttons -->
                 <div class="editor-actions">
-
-                    <a href="dashboard.html" class="cancel-button">
-                        Cancel
-                    </a>
-
-                    <button
-                        type="submit"
-                        class="save-button"
-                        id="save-note-button">
-                        Save Note
-                    </button>
-
+                    <a href="dashboard.html" class="cancel-button">Cancel</a>
+                    <button type="submit" class="save-button" id="save-note-button">Save Note</button>
                 </div>
-
             </form>
 
-            <!-- Form Feedback -->
             <p id="form-message" aria-live="polite"></p>
-
-            <!-- Toast Notifications -->
-            <div
-                id="toast-container"
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
-                hidden>
-            </div>
-
         </section>
-
     </main>
 
     <!-- Footer -->
     <footer class="editor-footer">
-
         <p>&copy; 2026 Noto. All rights reserved.</p>
-
         <p>Your thoughts. Safe with you.</p>
-
     </footer>
 
     <!-- Editor JavaScript -->
     <script src="../js/editor.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View and manage all your notes with Noto.">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>All Notes | Noto</title>
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <a href="dashboard.html" class="logo">noto<span>.</span></a>
+
+        <!-- Hamburger Menu Button -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboard-menu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <nav class="dashboard-menu" id="dashboard-menu" hidden>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="notes.html">All Notes</a>
+            <a href="editor.html">Create New Note</a>
+            <a href="recent.html">Recent Notes</a>
+            <a href="categories.html">Categories</a>
+            <a href="account.html">My Account</a>
+            <a href="settings.html">Settings</a>
+
+            <button
+                type="button"
+                class="logout-link"
+                id="logout-button"
+            >
+                Log Out
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Toast Notification -->
+        <div
+            class="toast toast-success"
+            id="toast-container"
+            role="status"
+            aria-live="polite"
+            hidden
+        >
+            <span class="toast-icon">✓</span>
+
+            <div class="toast-message">
+                <strong id="toast-title">Success!</strong>
+                <p id="toast-message">Action completed successfully.</p>
+            </div>
+
+            <button
+                type="button"
+                class="toast-close"
+                id="toast-close"
+                aria-label="Close notification"
+            >
+                ×
+            </button>
+        </div>
+
+        <!-- Page Header -->
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-text">ALL YOUR NOTES</span>
+                <h1>All <span>Notes</span></h1>
+                <p>View, search, and manage all your notes in one place.</p>
+                <a href="editor.html" class="new-note-button">+ New Note</a>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section class="notes-section">
+            <div class="notes-header">
+                <div>
+                    <h2>Your Notes</h2>
+                    <p id="notes-count">Loading...</p>
+                </div>
+
+                <!-- Search -->
+                <div class="search-container">
+                    <label for="note-search">Search Notes</label>
+                    <input
+                        type="search"
+                        id="note-search"
+                        name="search"
+                        placeholder="Search your notes..."
+                    >
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="pinned">Pinned</button>
+                <button class="filter-tab" data-filter="favourite">Favourites</button>
+                <button class="filter-tab" data-filter="archived">Archived</button>
+            </div>
+
+            <!-- Notes Grid -->
+            <div class="notes-grid" id="notes-container">
+                <div class="empty-state">
+                    <h3>Loading notes...</h3>
+                    <p>Please wait while we fetch your notes.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 <a href="index.html">Noto</a>. All rights reserved.</p>
+        <p>Your thoughts. Safe with you.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/notes.js"></script>
+</body>
+</html>

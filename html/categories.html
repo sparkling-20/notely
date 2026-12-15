@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your note categories with Noto.">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Categories | Noto</title>
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <a href="dashboard.html" class="logo">noto<span>.</span></a>
+
+        <!-- Hamburger Menu Button -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboard-menu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <nav class="dashboard-menu" id="dashboard-menu" hidden>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#notes" data-filter="all">All Notes</a>
+            <a href="editor.html">Create New Note</a>
+            <a href="dashboard.html#notes" data-filter="recent">Recent Notes</a>
+            <a href="categories.html">Categories</a>
+            <a href="account.html">My Account</a>
+            <a href="settings.html">Settings</a>
+
+            <button
+                type="button"
+                class="logout-link"
+                id="logout-button"
+            >
+                Log Out
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Page Header -->
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-text">ORGANIZE YOUR NOTES</span>
+                <h1>Categories</h1>
+                <p>View and manage your note categories.</p>
+            </div>
+        </section>
+
+        <!-- Categories List -->
+        <section class="notes-section">
+            <div class="notes-header">
+                <div>
+                    <h2>Your Categories</h2>
+                    <p>Click on a category to view its notes.</p>
+                </div>
+            </div>
+
+            <div class="categories-grid" id="categories-list">
+                <div class="empty-state">
+                    <h3>No categories yet!</h3>
+                    <p>Categories will appear as you create notes with different categories.</p>
+                    <a href="editor.html" class="new-note-button">+ Create Your First Note</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 <a href="index.html">Noto</a>. All rights reserved.</p>
+        <p>Your thoughts. Safe with you.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/categories.js"></script>
+</body>
+</html>

@@ -3,217 +3,180 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Manage and organise your notes with Noto.">
-
     <link rel="stylesheet" href="../css/style.css">
-
     <title>Dashboard | Noto</title>
 </head>
-
-<body>
-
+<body class="dashboard-page">
     <!-- Header -->
     <header class="dashboard-header">
+        <a href="dashboard.html" class="logo">noto<span>.</span></a>
 
-        <a href="dashboard.html" class="logo">
-            noto<span>.</span>
-        </a>
-
-        <!-- Hamburger Menu -->
+        <!-- Hamburger Menu Button -->
         <button
             type="button"
             class="menu-toggle"
             id="menu-toggle"
             aria-label="Open navigation menu"
             aria-expanded="false"
-            aria-controls="dashboard-menu">
-
+            aria-controls="dashboard-menu"
+        >
             <span></span>
             <span></span>
             <span></span>
-
         </button>
 
-        <!-- Navigation -->
+        <!-- Navigation Menu -->
         <nav class="dashboard-menu" id="dashboard-menu" hidden>
-
             <a href="dashboard.html">Dashboard</a>
-            <a href="#notes" data-filter="all">All Notes</a>
+            <a href="notes.html">All Notes</a>
             <a href="editor.html">Create New Note</a>
-            <a href="#notes" data-filter="recent">Recent Notes</a>
-            <a href="#notes" data-filter="pinned">Pinned Notes</a>
-            <a href="#notes" data-filter="favourite">Favourite Notes</a>
-            <a href="#notes" data-filter="archived">Archived Notes</a>
-            <a href="#categories">Categories</a>
-            <a href="#statistics">Note Statistics</a>
-            <a href="#account">My Account</a>
-            <a href="#settings">Settings</a>
+            <a href="recent.html">Recent Notes</a>
+            <a href="categories.html">Categories</a>
+            <a href="account.html">My Account</a>
+            <a href="settings.html">Settings</a>
 
             <button
                 type="button"
                 class="logout-link"
-                id="logout-button">
+                id="logout-button"
+            >
                 Log Out
             </button>
-
         </nav>
-
     </header>
 
     <!-- Main Dashboard -->
     <main class="dashboard-main">
-
-        <!-- Welcome Section -->
-        <section class="welcome-section">
-
-            <div>
-                <p class="welcome-text">WELCOME TO NOTO</p>
-
-                <h1>Welcome back!</h1>
-
-                <p>
-                    Here's an overview of your notes.
-                </p>
-            </div>
-
-            <a href="editor.html" class="new-note-button">
-                + New Note
-            </a>
-
-        </section>
-
         <!-- Toast Notification -->
         <div
             class="toast toast-success"
             id="toast-container"
             role="status"
             aria-live="polite"
-            hidden>
-
+            hidden
+        >
             <span class="toast-icon">✓</span>
 
             <div class="toast-message">
-                <strong id="toast-title">Success!</strong>
-                <p id="toast-message">Your action was successful.</p>
+                <strong id="toast-title">Note Created Successfully!</strong>
+                <p id="toast-message">Your note has been saved.</p>
             </div>
 
             <button
                 type="button"
                 class="toast-close"
                 id="toast-close"
-                aria-label="Close notification">
-                &times;
+                aria-label="Close notification"
+            >
+                ×
             </button>
-
         </div>
 
-        <!-- Dashboard Summary -->
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-text">WELCOME TO NOTO</span>
+                <h1>Welcome <span>back!</span></h1>
+                <p>Here's an overview of your notes.</p>
+                <a href="editor.html" class="new-note-button">+ New Note</a>
+            </div>
+        </section>
+
+        <!-- Dashboard Summary Cards -->
         <section class="summary-section">
-
             <div class="summary-card">
-                <h2>Total Notes</h2>
-                <p id="total-notes">0</p>
+                <div>
+                    <h2>Total Notes</h2>
+                    <p id="total-notes">0</p>
+                </div>
             </div>
 
             <div class="summary-card">
-                <h2>Recent Notes</h2>
-                <p id="recent-notes-count">0</p>
+                <div>
+                    <h2>Recent Notes</h2>
+                    <p id="recent-notes-count">0</p>
+                </div>
             </div>
 
             <div class="summary-card">
-                <h2>Categories</h2>
-                <p id="total-categories">0</p>
+                <div>
+                    <h2>Categories</h2>
+                    <p id="total-categories">0</p>
+                </div>
             </div>
-
         </section>
 
         <!-- Notes Section -->
         <section class="notes-section" id="notes">
-
             <div class="notes-header">
-
                 <div>
                     <h2>Your Notes</h2>
-
-                    <p>
-                        View and manage your saved notes.
-                    </p>
+                    <p>View and manage your saved notes.</p>
                 </div>
 
                 <!-- Search -->
                 <div class="search-container">
-
-                    <label for="note-search">
-                        Search Notes
-                    </label>
-
+                    <label for="note-search">Search Notes</label>
                     <input
                         type="search"
                         id="note-search"
                         name="search"
-                        placeholder="Search your notes...">
-
+                        placeholder="Search your notes..."
+                    >
                 </div>
-
             </div>
 
             <!-- Notes Container -->
             <div class="notes-container" id="notes-container">
-
                 <div class="empty-state" id="empty-state">
-
                     <h3>No notes yet!</h3>
-
-                    <p>
-                        Create your first note to get started.
-                    </p>
-
-                    <a href="editor.html" class="new-note-button">
-                        + Create Your First Note
-                    </a>
-
+                    <p>Create your first note to get started.</p>
+                    <a href="editor.html" class="new-note-button">+ Create Your First Note</a>
                 </div>
-
             </div>
-
         </section>
 
-        <!-- Categories Section -->
+        <!-- Categories Section (Hidden by default) -->
         <section class="categories-section" id="categories">
-
             <h2>Categories</h2>
-
             <div id="categories-container">
                 <p>Your note categories will appear here.</p>
             </div>
-
         </section>
 
-        <!-- Statistics Section -->
+        <!-- My Account Section (Hidden by default) -->
+        <section class="categories-section" id="account">
+            <h2>My Account</h2>
+            <div id="account-container">
+                <p>Account settings and profile information will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Settings Section (Hidden by default) -->
+        <section class="categories-section" id="settings">
+            <h2>Settings</h2>
+            <div id="settings-container">
+                <p>Application settings will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Statistics Section (Hidden by default) -->
         <section class="statistics-section" id="statistics">
-
             <h2>Note Statistics</h2>
-
             <div id="statistics-container">
                 <p>Your note statistics will appear here.</p>
             </div>
-
         </section>
-
     </main>
 
     <!-- Footer -->
     <footer class="dashboard-footer">
-
-        <p>&copy; 2026 Noto. All rights reserved.</p>
-
+        <p>&copy; 2026 <a href="index.html">Noto</a>. All rights reserved.</p>
         <p>Your thoughts. Safe with you.</p>
-
     </footer>
 
     <!-- Dashboard JavaScript -->
     <script src="../js/dashboard.js"></script>
-
 </body>
 </html>

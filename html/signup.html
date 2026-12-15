@@ -1,124 +1,124 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Create your Noto account and start organising your thoughts.">
-
     <link rel="stylesheet" href="../css/style.css">
-
-    <title>Sign Up | Noto</title>
+    <title>Create Account | Noto</title>
 </head>
-
-<body>
-
+<body class="auth-page">
     <!-- Header -->
-    <header>
+    <header class="auth-header">
         <nav>
             <a href="index.html" class="logo">noto<span>.</span></a>
         </nav>
     </header>
 
     <!-- Main Content -->
-    <main>
-
-        <section class="signup-section">
-
-            <div class="signup-container">
-
-                <p class="welcome-text">WELCOME TO NOTO</p>
-
-                <h1>Create Your <span>Account</span></h1>
-
-                <p class="signup-description">
-                    Join Noto and start organising your thoughts today.
-                </p>
+    <main class="auth-main">
+        <section class="auth-layout">
+            <div class="auth-form-panel">
+                <!-- Form Heading -->
+                <div class="auth-form-heading">
+                    <span class="welcome-text">WELCOME TO NOTO</span>
+                    <h1>Create Your <span>Account</span></h1>
+                    <p>Join Noto and start organizing your thoughts today.</p>
+                </div>
 
                 <!-- Signup Form -->
-                <form id="signup-form">
-
+                <form id="signup-form" novalidate>
                     <div class="form-group">
                         <label for="name">Full Name</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Enter your full name"
-                            autocomplete="name"
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Full Name" 
+                            autocomplete="name" 
+                            minlength="2" 
                             required
                         >
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email address"
-                            autocomplete="email"
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Email Address" 
+                            autocomplete="email" 
                             required
                         >
                     </div>
 
                     <div class="form-group">
-    <label for="password">Password</label>
-        <input
-    type="password"
-    id="password"
-    name="password"
-    placeholder="Create a password"
-    autocomplete="new-password"
-    minlength="6"
-    required>
-
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Password" 
+                                autocomplete="new-password" 
+                                minlength="6" 
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle" 
+                                data-target="password" 
+                                aria-label="Show password"
+                            ></button>
+                        </div>
                     </div>
 
-    <div class="form-group">
-        <label for="confirmPassword">Confirm Password</label>
-            <input
-            type="password"
-            id="confirmPassword"
-            name="confirmPassword"
-            placeholder="Confirm your password"
-            autocomplete="new-password"
-            required>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-field">
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                name="confirmPassword" 
+                                placeholder="Confirm Password" 
+                                autocomplete="new-password" 
+                                minlength="6" 
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle" 
+                                data-target="confirmPassword" 
+                                aria-label="Show password confirmation"
+                            ></button>
+                        </div>
                     </div>
 
-                    <button type="submit" class="signup-button">
-                        Create Account
-                    </button>
-
+                    <button type="submit" id="signup-submit">Create Account</button>
                 </form>
 
-                <!-- Toast Notification Container -->
-                <div
-                    id="toast-container"
-                    aria-live="polite"
-                    aria-atomic="true">
-                </div>
+                <!-- Toast Container -->
+                <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-                <p class="login-prompt">
-                    Already have an account?
-                    <a href="login.html">Log In</a>
-                </p>
+                <!-- Switch to Login -->
+                <p class="auth-switch">Already have an account? <a href="login.html">Log In</a></p>
 
-                <p class="signup-footer">
-                    Your thoughts. Safe with you.
-                </p>
+                <!-- Separator -->
+                <div class="auth-separator"><span>or</span></div>
 
+                <!-- Tagline -->
+                <p class="auth-tagline">Your thoughts. Safe with you.</p>
             </div>
-
         </section>
-
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="auth-footer">
         <p>&copy; 2026 Noto. All rights reserved.</p>
     </footer>
-<script src="../js/signup.js"></script>
+
+    <!-- JavaScript -->
+    <script src="../js/signup.js"></script>
 </body>
 </html>

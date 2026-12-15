@@ -1,4 +1,3 @@
-
 const noteForm = document.getElementById('note-form');
 const saveButton = document.getElementById('save-note-button');
 const formMessage = document.getElementById('form-message');
@@ -83,13 +82,41 @@ async function loadNote() {
             (note.tags || []).join(', ');
         document.getElementById('content').value = note.content || '';
 
-        saveButton.textContent = 'Update Note';
+        saveButton.textContent = 'Update note';
+        updateEditorCounts();
+        const editorHeading = document.querySelector('.editor-heading h1');
+        if (editorHeading) editorHeading.textContent = 'Edit your note';
+        const editorStatus = document.querySelector('.editor-status');
+        if (editorStatus) editorStatus.innerHTML = '<span></span> Editing';
 
     } catch (error) {
         showToast(error.message, 'error');
         saveButton.disabled = true;
     }
 }
+
+// Editor field feedback
+const titleInput = document.getElementById('title');
+const contentInput = document.getElementById('content');
+const titleCount = document.getElementById('title-count');
+const contentCount = document.getElementById('content-count');
+
+function updateEditorCounts() {
+    if (titleInput && titleCount) {
+        titleCount.textContent = `${titleInput.value.length} / 150`;
+    }
+
+    if (contentInput && contentCount) {
+        const words = contentInput.value.trim()
+            ? contentInput.value.trim().split(/\s+/).length
+            : 0;
+        contentCount.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+    }
+}
+
+titleInput?.addEventListener('input', updateEditorCounts);
+contentInput?.addEventListener('input', updateEditorCounts);
+updateEditorCounts();
 
 // Handle form submission
 noteForm?.addEventListener('submit', async (event) => {
