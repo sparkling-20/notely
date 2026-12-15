@@ -3,119 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create your Noto account and start organising your thoughts.">
+    <meta name="description" content="Create your Noto account and start organizing your thoughts securely.">
     <link rel="stylesheet" href="../css/style.css">
-    <title>Create Account | Noto</title>
+    <title>Create Your Noto Account - Sign Up Today</title>
 </head>
 <body class="auth-page">
     <!-- Header -->
     <header class="auth-header">
-        <nav>
-            <a href="index.html" class="logo">noto<span>.</span></a>
+        <nav class="auth-nav">
+            <a href="index.html" class="logo" aria-label="Noto Home">noto<span>.</span></a>
+            <div class="auth-header-links">
+                <span class="header-text">Already a member?</span>
+                <a href="login.html" class="header-link-button">Log In</a>
+            </div>
         </nav>
     </header>
 
     <!-- Main Content -->
     <main class="auth-main">
-        <section class="auth-layout">
-            <div class="auth-form-panel">
+        <div class="auth-container">
+            <section class="auth-form-section">
                 <!-- Form Heading -->
                 <div class="auth-form-heading">
-                    <span class="welcome-text">WELCOME TO NOTO</span>
+                    <p class="auth-eyebrow">WELCOME TO NOTO</p>
                     <h1>Create Your <span>Account</span></h1>
-                    <p>Join Noto and start organizing your thoughts today.</p>
+                    <p class="auth-subtitle">Join Noto and start organizing your thoughts today.</p>
                 </div>
 
                 <!-- Signup Form -->
-                <form id="signup-form" novalidate>
+                <form id="signup-form" class="auth-form" novalidate>
                     <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input 
-                            type="text" 
-                            id="name" 
-                            name="name" 
-                            placeholder="Full Name" 
-                            autocomplete="name" 
-                            minlength="2" 
-                            required
-                        >
+                        <label for="name" class="form-label">Full Name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">👤</span>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                class="form-input"
+                                placeholder="Enter your full name" 
+                                autocomplete="name" 
+                                minlength="2" 
+                                required
+                                aria-required="true"
+                            >
+                        </div>
+                        <small class="form-hint">At least 2 characters</small>
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            placeholder="Email Address" 
-                            autocomplete="email" 
-                            required
-                        >
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">📧</span>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input"
+                                placeholder="Enter your email address" 
+                                autocomplete="email" 
+                                required
+                                aria-required="true"
+                            >
+                        </div>
+                        <small class="form-hint">We'll never share your email</small>
                     </div>
 
                     <div class="form-group">
-                        <label for="password">Password</label>
-                        <div class="password-field">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">🔒</span>
                             <input 
                                 type="password" 
                                 id="password" 
                                 name="password" 
-                                placeholder="Password" 
+                                class="form-input password-input"
+                                placeholder="Create a strong password" 
                                 autocomplete="new-password" 
                                 minlength="6" 
                                 required
+                                aria-required="true"
                             >
                             <button 
                                 type="button" 
                                 class="password-toggle" 
                                 data-target="password" 
-                                aria-label="Show password"
-                            ></button>
+                                aria-label="Toggle password visibility"
+                                title="Show password"
+                            >
+                                <span class="toggle-icon">👁️</span>
+                            </button>
                         </div>
+                        <small class="form-hint">Minimum 6 characters</small>
                     </div>
 
                     <div class="form-group">
-                        <label for="confirmPassword">Confirm Password</label>
-                        <div class="password-field">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">🔒</span>
                             <input 
                                 type="password" 
                                 id="confirmPassword" 
                                 name="confirmPassword" 
-                                placeholder="Confirm Password" 
+                                class="form-input password-input"
+                                placeholder="Re-enter your password" 
                                 autocomplete="new-password" 
                                 minlength="6" 
                                 required
+                                aria-required="true"
                             >
                             <button 
                                 type="button" 
                                 class="password-toggle" 
                                 data-target="confirmPassword" 
-                                aria-label="Show password confirmation"
-                            ></button>
+                                aria-label="Toggle password confirmation visibility"
+                                title="Show password"
+                            >
+                                <span class="toggle-icon">👁️</span>
+                            </button>
                         </div>
                     </div>
 
-                    <button type="submit" id="signup-submit">Create Account</button>
+                    <div class="form-terms">
+                        <p class="terms-text">
+                            By creating an account, you agree to our 
+                            <a href="#terms" class="terms-link">Terms of Service</a> and 
+                            <a href="#privacy" class="terms-link">Privacy Policy</a>.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-lg" id="signup-submit">
+                        <span>Create Account</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
                 </form>
 
                 <!-- Toast Container -->
-                <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+                <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-                <!-- Switch to Login -->
-                <p class="auth-switch">Already have an account? <a href="login.html">Log In</a></p>
+                <!-- Divider -->
+                <div class="auth-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-text">or</span>
+                    <span class="divider-line"></span>
+                </div>
 
-                <!-- Separator -->
-                <div class="auth-separator"><span>or</span></div>
+                <!-- Alternate Actions -->
+                <div class="auth-alternate">
+                    <p class="alternate-text">Already have an account? <a href="login.html" class="alternate-link">Log In</a></p>
+                </div>
 
-                <!-- Tagline -->
-                <p class="auth-tagline">Your thoughts. Safe with you.</p>
-            </div>
-        </section>
+                <!-- Trust Badge -->
+                <div class="auth-trust">
+                    <p class="trust-text">
+                        <span class="trust-icon">🔒</span>
+                        Your thoughts. Safe with you.
+                    </p>
+                </div>
+            </section>
+        </div>
     </main>
 
     <!-- Footer -->
     <footer class="auth-footer">
-        <p>&copy; 2026 Noto. All rights reserved.</p>
+        <div class="footer-content">
+            <p class="footer-copy">&copy; 2026 Noto. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy" class="footer-link">Privacy Policy</a>
+                <span class="footer-separator">•</span>
+                <a href="#terms" class="footer-link">Terms of Service</a>
+                <span class="footer-separator">•</span>
+                <a href="#support" class="footer-link">Support</a>
+            </div>
+        </div>
     </footer>
 
     <!-- JavaScript -->

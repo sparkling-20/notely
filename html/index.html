@@ -3,41 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Noto - Your thoughts, one organised space.">
+    <meta name="description" content="Noto - The simple, secure note-taking app that keeps your thoughts organized. Start capturing ideas, managing tasks, and staying productive today.">
+    <meta name="keywords" content="notes app, note taking, organize notes, productivity, task management">
     <link rel="stylesheet" href="../css/style.css">
-    <title>Noto - Your thoughts, one organised space</title>
+    <title>Noto - Your Thoughts, One Organised Space | Simple Note Taking App</title>
 </head>
 <body class="landing-page">
     <!-- Header -->
     <header class="landing-header">
-        <a href="index.html" class="logo">noto<span>.</span></a>
-        <a href="signup.html" class="get-started-link">Get Started</a>
+        <nav class="landing-nav">
+            <a href="index.html" class="logo" aria-label="Noto Home">noto<span>.</span></a>
+            <div class="nav-actions">
+                <a href="login.html" class="nav-link">Log In</a>
+                <a href="signup.html" class="btn-get-started">Get Started Free</a>
+            </div>
+        </nav>
     </header>
 
     <!-- Hero Section -->
-    <main class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">WELCOME TO NOTO</div>
-            
-            <h1>
-                Your thoughts.<br>
-                <span class="highlight">One</span> <span class="accent">organised</span> space.
-            </h1>
+    <main class="hero-section">
+        <div class="hero-container">
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">✨</span>
+                    <span class="badge-text">WELCOME TO NOTO</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Your thoughts.<br>
+                    <span class="highlight">One</span> <span class="accent">organised</span> space.
+                </h1>
 
-            <p class="hero-description">
-                Capture your ideas, manage your notes<br>
-                and keep everything that matters in one place.
-            </p>
+                <p class="hero-description">
+                    Capture your ideas, manage your notes, and keep everything 
+                    that matters in one place. Simple, secure, and always accessible.
+                </p>
 
-            <a href="signup.html" class="get-started">Get Started</a>
+                <div class="hero-cta">
+                    <a href="signup.html" class="btn-primary-large">
+                        <span>Get Started Free</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                    <a href="login.html" class="btn-secondary-large">
+                        <span>Log In</span>
+                    </a>
+                </div>
 
-            <p class="hero-footer">Simple. Organised. Made for you.</p>
+                <div class="hero-trust">
+                    <p class="trust-badge">
+                        <span class="trust-icon">🔒</span>
+                        <span class="trust-text">Your thoughts. Safe with you.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Hero Visual -->
+            <div class="hero-visual">
+                <div class="note-card-preview">
+                    <div class="preview-header">
+                        <span class="preview-dot dot-red"></span>
+                        <span class="preview-dot dot-yellow"></span>
+                        <span class="preview-dot dot-green"></span>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-title">📝 My Ideas</div>
+                        <div class="preview-line long"></div>
+                        <div class="preview-line medium"></div>
+                        <div class="preview-line short"></div>
+                        <div class="preview-line medium"></div>
+                        <div class="preview-tags">
+                            <span class="preview-tag">Personal</span>
+                            <span class="preview-tag">Important</span>
+                        </div>
+                    </div>
+                    <div class="preview-shine"></div>
+                </div>
+            </div>
         </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-container">
+                <h2 class="features-title">Everything you need to stay organised</h2>
+                
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3 class="feature-name">Quick Capture</h3>
+                        <p class="feature-description">
+                            Jot down ideas instantly with our fast, distraction-free editor.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">🗂️</div>
+                        <h3 class="feature-name">Smart Organization</h3>
+                        <p class="feature-description">
+                            Categories, tags, and search make finding notes effortless.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3 class="feature-name">Secure & Private</h3>
+                        <p class="feature-description">
+                            Your notes are encrypted and protected. Only you have access.
+                        </p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-name">Access Anywhere</h3>
+                        <p class="feature-description">
+                            Available on all devices. Your notes, wherever you are.
+                        </p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-name">Lightning Fast</h3>
+                        <p class="feature-description">
+                            Instant search, quick filters, and smooth performance.
+                        </p>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <h3 class="feature-name">Stay Focused</h3>
+                        <p class="feature-description">
+                            Clean interface designed to help you concentrate on what matters.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2 class="cta-title">Ready to get organised?</h2>
+                <p class="cta-description">
+                    Join thousands of users who trust Noto to keep their thoughts organized.
+                </p>
+                <div class="cta-buttons">
+                    <a href="signup.html" class="btn-primary-large">
+                        <span>Create Free Account</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                </div>
+                <p class="cta-note">No credit card required • Free forever</p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="landing-footer">
-        <p>&copy; 2026 Noto. All rights reserved.</p>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">noto<span>.</span></a>
+                <p class="footer-tagline">Your thoughts. Safe with you.</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Product</h4>
+                    <ul class="footer-list">
+                        <li><a href="#features" class="footer-link">Features</a></li>
+                        <li><a href="signup.html" class="footer-link">Pricing</a></li>
+                        <li><a href="#security" class="footer-link">Security</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-heading">Company</h4>
+                    <ul class="footer-list">
+                        <li><a href="#about" class="footer-link">About Us</a></li>
+                        <li><a href="#contact" class="footer-link">Contact</a></li>
+                        <li><a href="#support" class="footer-link">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-heading">Legal</h4>
+                    <ul class="footer-list">
+                        <li><a href="#privacy" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#terms" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#cookies" class="footer-link">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 Noto. All rights reserved.</p>
+        </div>
     </footer>
 </body>
 </html>
