@@ -78,6 +78,9 @@ async function loadNotes() {
                     ? result.notes
                     : [];
 
+        console.log('All notes loaded:', allNotes.length);
+        console.log('Archived notes:', allNotes.filter(n => n.isArchived).length);
+
         displayNotes();
 
     } catch (error) {
@@ -99,6 +102,9 @@ function displayNotes() {
 
     let filteredNotes = [...allNotes];
 
+    console.log('Current filter:', currentFilter);
+    console.log('Total notes before filter:', filteredNotes.length);
+
     // Apply filter
     if (currentFilter === 'pinned') {
         filteredNotes = filteredNotes.filter(note => note.isPinned);
@@ -106,10 +112,13 @@ function displayNotes() {
         filteredNotes = filteredNotes.filter(note => note.isFavourite);
     } else if (currentFilter === 'archived') {
         filteredNotes = filteredNotes.filter(note => note.isArchived);
+        console.log('Archived notes found:', filteredNotes.length);
     } else {
         // For 'all', exclude archived notes
         filteredNotes = filteredNotes.filter(note => !note.isArchived);
     }
+
+    console.log('Filtered notes:', filteredNotes.length);
 
     // Apply search
     if (searchTerm) {
@@ -254,6 +263,9 @@ notesContainer?.addEventListener('click', async event => {
         }
 
         if (action === 'archive') {
+            console.log('Archive action triggered for note:', noteId);
+            console.log('Current isArchived status:', note.isArchived);
+            
             await apiRequest(`/api/notes/${noteId}/${note.isArchived ? 'unarchive' : 'archive'}`, {
                 method: 'PATCH'
             });
