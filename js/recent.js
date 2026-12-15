@@ -159,7 +159,7 @@ function displayNotes() {
                     ${note.isPinned ? 'Unpin' : 'Pin'}
                 </button>
                 <button type="button" data-action="favourite">
-                    ${note.isFavourite ? '♥' : '♡'}
+                    ${note.isFavourite ? 'Unfavourite' : 'Favourite'}
                 </button>
                 <button type="button" data-action="archive">Archive</button>
                 <button type="button" data-action="delete">Delete</button>
