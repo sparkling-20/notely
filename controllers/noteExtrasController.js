@@ -48,10 +48,17 @@ const unfavouriteNote = async (req, res) => {
 // PATCH /api/notes/:id/archive
 const archiveNote = async (req, res) => {
   try {
-    const note = await Note.findByIdAndUpdate(req.params.id, { isArchived: true, archivedAt: new Date(), isPinned: false }, { new: true });
+    console.log('Archive endpoint hit for ID:', req.params.id);
+    const note = await Note.findByIdAndUpdate(
+      req.params.id, 
+      { isArchived: true, archivedAt: new Date(), isPinned: false }, 
+      { new: true }
+    );
+    console.log('Note after archive update:', note);
     if (!note) return res.status(404).json({ message: "Note not found" });
     res.json({ message: "Note archived", note });
   } catch (error) {
+    console.error('Archive error:', error);
     res.status(500).json({ message: "Failed to archive note", error: error.message });
   }
 };
@@ -59,10 +66,17 @@ const archiveNote = async (req, res) => {
 // PATCH /api/notes/:id/unarchive
 const unarchiveNote = async (req, res) => {
   try {
-    const note = await Note.findByIdAndUpdate(req.params.id, { isArchived: false, archivedAt: null }, { new: true });
+    console.log('Unarchive endpoint hit for ID:', req.params.id);
+    const note = await Note.findByIdAndUpdate(
+      req.params.id, 
+      { isArchived: false, archivedAt: null }, 
+      { new: true }
+    );
+    console.log('Note after unarchive update:', note);
     if (!note) return res.status(404).json({ message: "Note not found" });
     res.json({ message: "Note unarchived", note });
   } catch (error) {
+    console.error('Unarchive error:', error);
     res.status(500).json({ message: "Failed to unarchive note", error: error.message });
   }
 };
