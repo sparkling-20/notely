@@ -402,6 +402,14 @@ notesContainer?.addEventListener('click', async event => {
             });
 
             showToast('Note duplicated successfully!');
+            await loadNotes();
+            return;
+        }
+
+        if (action === 'delete') {
+            // Delete without extra reload
+            await loadNotes();
+            return;
         }
 
         await loadNotes();

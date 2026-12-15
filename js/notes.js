@@ -254,11 +254,31 @@ notesContainer?.addEventListener('click', async event => {
                 method: 'PATCH'
             });
 
-            showToast(note.isArchived ? 'Note restored from archive.' : 'Note archived successfully.');
+            if (!note.isArchived) {
+                // If we just archived a note, switch to archived tab
+                showToast('Note archived successfully.');
+                
+                // Switch to archived tab
+                filterTabs.forEach(t => t.classList.remove('active'));
+                const archivedTab = document.querySelector('[data-filter="archived"]');
+                if (archivedTab) {
+                    archivedTab.classList.add('active');
+                }
+                currentFilter = 'archived';
+            } else {
+                // If we unarchived, stay on current view
+                showToast('Note restored from archive.');
+            }
             
             // Reload notes to reflect the change
             await loadNotes();
             return; // Exit early to prevent duplicate reload
+        }
+
+        if (action === 'delete') {
+            // Delete without changing tabs
+            await loadNotes();
+            return;
         }
 
         await loadNotes();

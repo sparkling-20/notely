@@ -254,6 +254,11 @@ notesContainer?.addEventListener('click', async event => {
             await loadNotes();
             return; // Exit early to prevent duplicate reload
         }
+
+        if (action === 'delete') {
+            // Delete without extra reload
+            await loadNotes();
+            return;
         }
 
         await loadNotes();
