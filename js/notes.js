@@ -120,9 +120,19 @@ function displayNotes() {
         );
     }
 
-    // Update count
+    // Update count - show total for each tab
     if (notesCount) {
-        notesCount.textContent = `${filteredNotes.length} ${filteredNotes.length === 1 ? 'note' : 'notes'}`;
+        const totalNotes = allNotes.length;
+        const displayCount = filteredNotes.length;
+        
+        if (currentFilter === 'all') {
+            // For "All" tab, show non-archived count
+            const activeNotes = allNotes.filter(note => !note.isArchived).length;
+            notesCount.textContent = `${activeNotes} ${activeNotes === 1 ? 'note' : 'notes'}`;
+        } else {
+            // For other tabs, show filtered count
+            notesCount.textContent = `${displayCount} ${displayCount === 1 ? 'note' : 'notes'}`;
+        }
     }
 
     if (filteredNotes.length === 0) {

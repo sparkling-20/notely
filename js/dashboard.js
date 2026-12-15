@@ -198,13 +198,15 @@ function escapeHTML(value = '') {
 // Update dashboard summary
 function updateSummary() {
     const activeNotes = allNotes.filter(note => !note.isArchived);
+    const totalAllNotes = allNotes.length; // Total including archived
 
     const totalNotes = document.getElementById('total-notes');
     const recentNotes = document.getElementById('recent-notes-count');
     const totalCategories = document.getElementById('total-categories');
 
     if (totalNotes) {
-        totalNotes.textContent = activeNotes.length;
+        // Show total notes including archived
+        totalNotes.textContent = totalAllNotes;
     }
 
     if (recentNotes) {
