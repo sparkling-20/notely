@@ -45,50 +45,6 @@ const unfavouriteNote = async (req, res) => {
   }
 };
 
-// PATCH /api/notes/:id/archive
-const archiveNote = async (req, res) => {
-  try {
-    console.log('Archive endpoint hit for ID:', req.params.id);
-    console.log('User ID from request:', req.user?.userId);
-    
-    // Find and update only if user owns the note
-    const note = await Note.findOneAndUpdate(
-      { _id: req.params.id, author: req.user.userId },
-      { isArchived: true, archivedAt: new Date(), isPinned: false }, 
-      { new: true }
-    );
-    
-    console.log('Note after archive update:', note ? 'Found and updated' : 'Not found');
-    if (!note) return res.status(404).json({ message: "Note not found or unauthorized" });
-    res.json({ message: "Note archived", note });
-  } catch (error) {
-    console.error('Archive error:', error);
-    res.status(500).json({ message: "Failed to archive note", error: error.message });
-  }
-};
-
-// PATCH /api/notes/:id/unarchive
-const unarchiveNote = async (req, res) => {
-  try {
-    console.log('Unarchive endpoint hit for ID:', req.params.id);
-    console.log('User ID from request:', req.user?.userId);
-    
-    // Find and update only if user owns the note
-    const note = await Note.findOneAndUpdate(
-      { _id: req.params.id, author: req.user.userId },
-      { isArchived: false, archivedAt: null }, 
-      { new: true }
-    );
-    
-    console.log('Note after unarchive update:', note ? 'Found and updated' : 'Not found');
-    if (!note) return res.status(404).json({ message: "Note not found or unauthorized" });
-    res.json({ message: "Note unarchived", note });
-  } catch (error) {
-    console.error('Unarchive error:', error);
-    res.status(500).json({ message: "Failed to unarchive note", error: error.message });
-  }
-};
-
 // POST /api/notes/:id/duplicate
 const duplicateNote = async (req, res) => {
   try {
@@ -105,7 +61,6 @@ const duplicateNote = async (req, res) => {
       author: original.author,
       isPinned: false,
       isFavourite: false,
-      isArchived: false,
       wordCount,
       readingTime,
     });
@@ -119,7 +74,5 @@ module.exports = {
   unpinNote,
   favouriteNote,
   unfavouriteNote,
-  archiveNote,
-  unarchiveNote,
   duplicateNote
 };

@@ -29,9 +29,7 @@ const createNote = async (req, res, next) => {
             wordCount: savedNote.wordCount,
             readingTime: savedNote.readingTime,
              isPinned: savedNote.isPinned,       
-             isFavourite: savedNote.isFavourite, 
-             isArchived: savedNote.isArchived,   
-             archivedAt: savedNote.archivedAt 
+             isFavourite: savedNote.isFavourite
 }
         });
 
@@ -71,9 +69,7 @@ const updateNote = async (req, res, next) => {
             wordCount: updatedNote.wordCount,
             readingTime: updatedNote.readingTime,
              isPinned: updatedNote.isPinned,       
-             isFavourite: updatedNote.isFavourite, 
-             isArchived: updatedNote.isArchived,   
-             archivedAt: updatedNote.archivedAt 
+             isFavourite: updatedNote.isFavourite
 }
         });
 
@@ -120,9 +116,7 @@ const getAllNote = async (req, res, next) => {
         }
 
         if (req.query.pinned === "true") filter.isPinned = true;
-            if (req.query.favourite === "true") filter.isFavourite = true;
-               if (req.query.archived === "true") filter.isArchived = true;
-    else filter.isArchived = { $ne: true }; // hide archived by default
+        if (req.query.favourite === "true") filter.isFavourite = true;
 
         const currentPage = Math.max(1, parseInt(page) || 1);
         const pageLimit = Math.max(1, Math.min(100, parseInt(limit) || 10));
@@ -151,9 +145,7 @@ const getAllNote = async (req, res, next) => {
                 wordCount: note.wordCount,
                 readingTime: note.readingTime,
                 isPinned: note.isPinned,
-                isFavourite: note.isFavourite,
-                isArchived: note.isArchived,
-                archivedAt: note.archivedAt
+                isFavourite: note.isFavourite
             }))
         });
 
@@ -192,9 +184,7 @@ const getNoteById = async (req, res, next) => {
             wordCount: note.wordCount,
             readingTime: note.readingTime,
                 isPinned: note.isPinned,  
-                isFavourite: note.isFavourite,
-                isArchived: note.isArchived,
-                archivedAt: note.archivedAt
+                isFavourite: note.isFavourite
 
 }
         });
@@ -253,8 +243,8 @@ const getRecentNote = async (req, res, next) => {
             readingTime: note.readingTime,
                 isPinned: note.isPinned,
                 isFavourite: note.isFavourite,
-                isArchived: note.isArchived,
-                archivedAt: note.archivedAt   
+                
+                
 }))
         });
 

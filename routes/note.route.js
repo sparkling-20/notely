@@ -29,8 +29,6 @@ router.patch("/:id/pin", requireAuth, extras.pinNote);
 router.patch("/:id/unpin", requireAuth, extras.unpinNote);
 router.patch("/:id/favourite", requireAuth, extras.favouriteNote);
 router.patch("/:id/unfavourite", requireAuth, extras.unfavouriteNote);
-router.patch("/:id/archive", requireAuth, extras.archiveNote);
-router.patch("/:id/unarchive", requireAuth, extras.unarchiveNote);
 router.post("/:id/duplicate", requireAuth, extras.duplicateNote);
 router.get('/:id', requireAuth, getNoteById);
 router.put('/:id', requireAuth, validateNote, updateNote);

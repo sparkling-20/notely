@@ -2,21 +2,17 @@
 const categoriesList = document.getElementById('categories-list');
 const menuToggle = document.getElementById('menu-toggle');
 const dashboardMenu = document.getElementById('dashboard-menu');
-
 // Get saved login token
 function getToken() {
     return localStorage.getItem('token') || sessionStorage.getItem('token');
 }
-
 // API request helper
 async function apiRequest(url, options = {}) {
     const token = getToken();
-
     if (!token) {
         window.location.href = 'login.html';
         throw new Error('Please log in to continue.');
     }
-
     const response = await fetch(url, {
         ...options,
         headers: {
@@ -25,21 +21,16 @@ async function apiRequest(url, options = {}) {
             ...options.headers
         }
     });
-
     const data = await response.json().catch(() => ({}));
-
     if (!response.ok) {
         throw new Error(data.message || data.error || 'Request failed.');
     }
-
     return data;
 }
-
 // Load categories
 async function loadCategories() {
     try {
         const result = await apiRequest('/api/notes');
-
         const allNotes = Array.isArray(result)
             ? result
             : Array.isArray(result.data)
@@ -47,13 +38,8 @@ async function loadCategories() {
                 : Array.isArray(result.notes)
                     ? result.notes
                     : [];
-
-        // Filter out archived notes
-        const activeNotes = allNotes.filter(note => !note.isArchived);
-
         // Get unique categories with note counts
         const categoryMap = {};
-        
         activeNotes.forEach(note => {
             const category = note.category || 'Uncategorized';
             if (!categoryMap[category]) {
@@ -61,9 +47,7 @@ async function loadCategories() {
             }
             categoryMap[category]++;
         });
-
         const categories = Object.keys(categoryMap);
-
         if (categories.length === 0) {
             categoriesList.innerHTML = `
                 <div class="empty-state">
@@ -74,7 +58,6 @@ async function loadCategories() {
             `;
             return;
         }
-
         categoriesList.innerHTML = categories.map(category => `
             <div class="category-card" data-category="${escapeHTML(category)}">
                 <h3>${escapeHTML(category)}</h3>
@@ -82,7 +65,6 @@ async function loadCategories() {
                 <p>${categoryMap[category]} ${categoryMap[category] === 1 ? 'note' : 'notes'}</p>
             </div>
         `).join('');
-
         // Add click handlers
         document.querySelectorAll('.category-card').forEach(card => {
             card.addEventListener('click', () => {
@@ -90,7 +72,6 @@ async function loadCategories() {
                 window.location.href = `dashboard.html?category=${encodeURIComponent(category)}`;
             });
         });
-
     } catch (error) {
         categoriesList.innerHTML = `
             <div class="empty-state">
@@ -100,7 +81,6 @@ async function loadCategories() {
         `;
     }
 }
-
 // Safely display text
 function escapeHTML(value = '') {
     return String(value).replace(/[&<>"']/g, character => ({
@@ -111,7 +91,6 @@ function escapeHTML(value = '') {
         "'": '&#39;'
     })[character]);
 }
-
 // Dashboard menu toggle
 menuToggle?.addEventListener('click', () => {
     const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
@@ -120,7 +99,6 @@ menuToggle?.addEventListener('click', () => {
         dashboardMenu.hidden = isExpanded;
     }
 });
-
 // Logout
 document.getElementById('logout-button')?.addEventListener('click', () => {
     localStorage.removeItem('token');
@@ -129,7 +107,6 @@ document.getElementById('logout-button')?.addEventListener('click', () => {
     sessionStorage.removeItem('user');
     window.location.href = 'login.html';
 });
-
 // Initialize
 if (!getToken()) {
     window.location.href = 'login.html';

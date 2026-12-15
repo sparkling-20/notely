@@ -79,7 +79,6 @@ async function loadNotes() {
                     : [];
 
         console.log('All notes loaded:', allNotes.length);
-        console.log('Archived notes:', allNotes.filter(n => n.isArchived).length);
 
         displayNotes();
 
@@ -126,9 +125,6 @@ function displayNotes() {
     // Update count - show count for current tab
     if (notesCount) {
         const displayCount = filteredNotes.length;
-        const tabName = currentFilter === 'all' ? 'All Notes' : 
-                       currentFilter === 'pinned' ? 'Pinned' :
-                       currentFilter === 'favourite' ? 'Favourites' : 'Archived';
         notesCount.textContent = `${displayCount} ${displayCount === 1 ? 'note' : 'notes'}`;
     }
 
