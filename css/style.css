@@ -2245,13 +2245,12 @@ button {
         gap: 40px;
     }
 
-    .hero-visual {
-        order: -1;
-        padding: 0 10px;
-    }
-
     .hero-content {
         padding: 0 4px;
+    }
+
+    .hero-visual {
+        padding: 0 10px;
     }
 
     .hero-badge {
