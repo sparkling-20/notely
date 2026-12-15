@@ -19,21 +19,33 @@ function showToast(message, type = 'success') {
         return;
     }
 
+    // Update the existing toast content
+    const toastTitle = document.getElementById('toast-title');
+    const toastMessage = document.getElementById('toast-message');
+    
+    if (toastTitle && toastMessage) {
+        toastTitle.textContent = type === 'success' ? 'Success!' : 'Error';
+        toastMessage.textContent = message;
+    }
+
+    // Show the toast
     container.hidden = false;
 
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.textContent = message;
-
-    container.appendChild(toast);
-
+    // Auto-hide after 4 seconds
     setTimeout(() => {
-        toast.remove();
+        container.hidden = true;
+    }, 4000);
+}
 
-        if (container.children.length === 0) {
+// Close toast manually
+const toastClose = document.getElementById('toast-close');
+if (toastClose) {
+    toastClose.addEventListener('click', () => {
+        const container = document.getElementById('toast-container');
+        if (container) {
             container.hidden = true;
         }
-    }, 4000);
+    });
 }
 
 // Make authenticated API requests
