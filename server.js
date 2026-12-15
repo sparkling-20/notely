@@ -1,50 +1,51 @@
+
 const dns = require('node:dns');
 dns.setServers(['8.8.8.8']);
 
 require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
+const path = require('node:path');
+
 const connectDB = require('./database/connectDB.js');
 const Requestlogger = require('./middlewares/logger.js');
 const errorhandler = require('./middlewares/errorHandler.js');
-const noteRoutes= require('./routes/note.route');
+
+const noteRoutes = require('./routes/note.route');
 const authRoutes = require('./routes/auth.route');
 
-
-
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 
+// Connect to database
 connectDB();
 
+// Middleware
 app.use(express.json());
-
-// Home route - Welcome message for browser
-app.get('/', (req, res) => {
-  res.send(`
-    <h1>Welcome to Project-Notes-API</h1>
-    <p>Server is running successfully!</p>
-    <p>Use Postman to test the API. See README.md for endpoints.</p>
-    <ul>
-      <li>POST /api/auth/register - Signup</li>
-      <li>POST /api/auth/login - Login</li>
-      <li>GET /api/notes - Get all notes</li>
-      <li>POST /api/notes - Create a note</li>
-    </ul>
-  `);
-});
- 
-
-app.use(cors('*'));
-
+app.use(cors());
 app.use(Requestlogger);
 
-app.use('/api/notes',noteRoutes);
+// Serve CSS and JavaScript
+app.use('/css', express.static(path.join(__dirname, 'css')));
+app.use('/js', express.static(path.join(__dirname, 'js')));
+
+// Serve frontend HTML files
+app.use(express.static(path.join(__dirname, 'html')));
+
+// Homepage
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'html', 'index.html'));
+});
+
+// API routes
+app.use('/api/notes', noteRoutes);
 app.use('/api/auth', authRoutes);
 
+// Error handling
 app.use(errorhandler);
 
-
+// Start server
 app.listen(PORT, () => {
-    console.log (`Server is listening on Port ${PORT}`);
+    console.log(`Server is listening on Port ${PORT}`);
 });

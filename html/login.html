@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Log in to your Noto account and access your notes.">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <title>Log In | Noto</title>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">noto<span>.</span></a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="login-section">
+
+            <div class="login-container">
+
+                <p class="welcome-text">WELCOME BACK</p>
+
+                <h1>Log In to <span>Noto</span></h1>
+
+                <p class="login-description">
+                    Access your notes and stay organised.
+                </p>
+
+                <!-- Login Form -->
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="login-options">
+
+                        <label for="rememberMe">
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                                name="rememberMe"
+                            >
+                            Remember me
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Log In
+                    </button>
+
+                </form>
+
+                <!-- Toast Notification Container -->
+                <div
+                    id="toast-container"
+                    aria-live="polite"
+                    aria-atomic="true">
+                </div>
+
+                <!-- Signup Link -->
+                <p class="signup-prompt">
+                    Don't have an account?
+                    <a href="signup.html">Create an Account</a>
+                </p>
+
+                <p class="login-footer">
+                    Your thoughts. Safe with you.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Noto. All rights reserved.</p>
+    </footer>
+<script src="../js/login.js"></script>
+</body>
+</html>

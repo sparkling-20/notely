@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage and organise your notes with Noto.">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <title>Dashboard | Noto</title>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+
+        <a href="dashboard.html" class="logo">
+            noto<span>.</span>
+        </a>
+
+        <!-- Hamburger Menu -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboard-menu">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- Navigation -->
+        <nav class="dashboard-menu" id="dashboard-menu" hidden>
+
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#notes" data-filter="all">All Notes</a>
+            <a href="editor.html">Create New Note</a>
+            <a href="#notes" data-filter="recent">Recent Notes</a>
+            <a href="#notes" data-filter="pinned">Pinned Notes</a>
+            <a href="#notes" data-filter="favourite">Favourite Notes</a>
+            <a href="#notes" data-filter="archived">Archived Notes</a>
+            <a href="#categories">Categories</a>
+            <a href="#statistics">Note Statistics</a>
+            <a href="#account">My Account</a>
+            <a href="#settings">Settings</a>
+
+            <button
+                type="button"
+                class="logout-link"
+                id="logout-button">
+                Log Out
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-text">WELCOME TO NOTO</p>
+
+                <h1>Welcome back!</h1>
+
+                <p>
+                    Here's an overview of your notes.
+                </p>
+            </div>
+
+            <a href="editor.html" class="new-note-button">
+                + New Note
+            </a>
+
+        </section>
+
+        <!-- Toast Notification -->
+        <div
+            class="toast toast-success"
+            id="toast-container"
+            role="status"
+            aria-live="polite"
+            hidden>
+
+            <span class="toast-icon">✓</span>
+
+            <div class="toast-message">
+                <strong id="toast-title">Success!</strong>
+                <p id="toast-message">Your action was successful.</p>
+            </div>
+
+            <button
+                type="button"
+                class="toast-close"
+                id="toast-close"
+                aria-label="Close notification">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- Dashboard Summary -->
+        <section class="summary-section">
+
+            <div class="summary-card">
+                <h2>Total Notes</h2>
+                <p id="total-notes">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>Recent Notes</h2>
+                <p id="recent-notes-count">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>Categories</h2>
+                <p id="total-categories">0</p>
+            </div>
+
+        </section>
+
+        <!-- Notes Section -->
+        <section class="notes-section" id="notes">
+
+            <div class="notes-header">
+
+                <div>
+                    <h2>Your Notes</h2>
+
+                    <p>
+                        View and manage your saved notes.
+                    </p>
+                </div>
+
+                <!-- Search -->
+                <div class="search-container">
+
+                    <label for="note-search">
+                        Search Notes
+                    </label>
+
+                    <input
+                        type="search"
+                        id="note-search"
+                        name="search"
+                        placeholder="Search your notes...">
+
+                </div>
+
+            </div>
+
+            <!-- Notes Container -->
+            <div class="notes-container" id="notes-container">
+
+                <div class="empty-state" id="empty-state">
+
+                    <h3>No notes yet!</h3>
+
+                    <p>
+                        Create your first note to get started.
+                    </p>
+
+                    <a href="editor.html" class="new-note-button">
+                        + Create Your First Note
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section" id="categories">
+
+            <h2>Categories</h2>
+
+            <div id="categories-container">
+                <p>Your note categories will appear here.</p>
+            </div>
+
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="statistics-section" id="statistics">
+
+            <h2>Note Statistics</h2>
+
+            <div id="statistics-container">
+                <p>Your note statistics will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+
+        <p>&copy; 2026 Noto. All rights reserved.</p>
+
+        <p>Your thoughts. Safe with you.</p>
+
+    </footer>
+
+    <!-- Dashboard JavaScript -->
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>
