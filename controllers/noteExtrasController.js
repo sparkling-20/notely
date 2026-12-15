@@ -49,13 +49,17 @@ const unfavouriteNote = async (req, res) => {
 const archiveNote = async (req, res) => {
   try {
     console.log('Archive endpoint hit for ID:', req.params.id);
-    const note = await Note.findByIdAndUpdate(
-      req.params.id, 
+    console.log('User ID from request:', req.user?.userId);
+    
+    // Find and update only if user owns the note
+    const note = await Note.findOneAndUpdate(
+      { _id: req.params.id, author: req.user.userId },
       { isArchived: true, archivedAt: new Date(), isPinned: false }, 
       { new: true }
     );
-    console.log('Note after archive update:', note);
-    if (!note) return res.status(404).json({ message: "Note not found" });
+    
+    console.log('Note after archive update:', note ? 'Found and updated' : 'Not found');
+    if (!note) return res.status(404).json({ message: "Note not found or unauthorized" });
     res.json({ message: "Note archived", note });
   } catch (error) {
     console.error('Archive error:', error);
@@ -67,13 +71,17 @@ const archiveNote = async (req, res) => {
 const unarchiveNote = async (req, res) => {
   try {
     console.log('Unarchive endpoint hit for ID:', req.params.id);
-    const note = await Note.findByIdAndUpdate(
-      req.params.id, 
+    console.log('User ID from request:', req.user?.userId);
+    
+    // Find and update only if user owns the note
+    const note = await Note.findOneAndUpdate(
+      { _id: req.params.id, author: req.user.userId },
       { isArchived: false, archivedAt: null }, 
       { new: true }
     );
-    console.log('Note after unarchive update:', note);
-    if (!note) return res.status(404).json({ message: "Note not found" });
+    
+    console.log('Note after unarchive update:', note ? 'Found and updated' : 'Not found');
+    if (!note) return res.status(404).json({ message: "Note not found or unauthorized" });
     res.json({ message: "Note unarchived", note });
   } catch (error) {
     console.error('Unarchive error:', error);
