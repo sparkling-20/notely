@@ -120,10 +120,13 @@ function displayNotes() {
         );
     }
 
-    // Update count - always show total including archived
+    // Update count - show count for current tab
     if (notesCount) {
-        const totalNotes = allNotes.length; // Total including archived
-        notesCount.textContent = `${totalNotes} ${totalNotes === 1 ? 'note' : 'notes'}`;
+        const displayCount = filteredNotes.length;
+        const tabName = currentFilter === 'all' ? 'All Notes' : 
+                       currentFilter === 'pinned' ? 'Pinned' :
+                       currentFilter === 'favourite' ? 'Favourites' : 'Archived';
+        notesCount.textContent = `${displayCount} ${displayCount === 1 ? 'note' : 'notes'}`;
     }
 
     if (filteredNotes.length === 0) {
@@ -255,25 +258,11 @@ notesContainer?.addEventListener('click', async event => {
                 method: 'PATCH'
             });
 
-            if (!note.isArchived) {
-                // If we just archived a note, switch to archived tab
-                showToast('Note archived successfully.');
-                
-                // Switch to archived tab
-                filterTabs.forEach(t => t.classList.remove('active'));
-                const archivedTab = document.querySelector('[data-filter="archived"]');
-                if (archivedTab) {
-                    archivedTab.classList.add('active');
-                }
-                currentFilter = 'archived';
-            } else {
-                // If we unarchived, stay on current view
-                showToast('Note restored from archive.');
-            }
+            showToast(note.isArchived ? 'Note restored from archive.' : 'Note archived successfully.');
             
-            // Reload notes to reflect the change
+            // Reload notes to reflect the change (don't switch tabs)
             await loadNotes();
-            return; // Exit early to prevent duplicate reload
+            return;
         }
 
         if (action === 'delete') {
