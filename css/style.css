@@ -17,6 +17,7 @@ html, body {
     margin: 0;
     padding: 0;
     width: 100%;
+    height: 100%;
 }
 
 body {
@@ -72,6 +73,8 @@ button {
     background: linear-gradient(135deg, #f5f7fb 0%, #e8f0fe 100%);
     position: relative;
     overflow-x: hidden;
+    padding: 0;
+    margin: 0;
 }
 
 /* Decorative backgrounds */
@@ -483,11 +486,12 @@ button {
 .auth-footer {
     background: #0d47a1;
     color: #ffffff;
-    padding: 24px 60px 20px;
+    padding: 20px 60px;
     position: relative;
     z-index: 10;
     margin-top: auto;
     flex-shrink: 0;
+    margin-bottom: 0;
 }
 
 .footer-content {
@@ -540,6 +544,8 @@ button {
     background: linear-gradient(135deg, #f8f9fd 0%, #e8f0fe 100%);
     position: relative;
     overflow-x: hidden;
+    padding: 0;
+    margin: 0;
 }
 
 /* Geometric background elements */
@@ -806,11 +812,12 @@ button {
 /* Footer */
 .landing-footer {
     background: transparent;
-    padding: 40px 60px 24px;
+    padding: 32px 60px 20px;
     position: relative;
     z-index: 10;
     margin-top: auto;
     flex-shrink: 0;
+    margin-bottom: 0;
 }
 
 .footer-simple {
@@ -856,6 +863,8 @@ button {
     display: flex;
     flex-direction: column;
     background: #f4f6fb;
+    padding: 0;
+    margin: 0;
 }
 
 .dashboard-header {
@@ -1745,6 +1754,7 @@ button {
     justify-content: space-between;
     align-items: center;
     margin-top: auto;
+    margin-bottom: 0;
 }
 
 .dashboard-footer p {
@@ -1785,6 +1795,8 @@ button {
     display: flex;
     flex-direction: column;
     background: #f5f7fb;
+    padding: 0;
+    margin: 0;
 }
 
 .editor-header {
@@ -2026,6 +2038,7 @@ button {
     justify-content: space-between;
     align-items: center;
     margin-top: auto;
+    margin-bottom: 0;
 }
 
 .editor-footer p {
@@ -2199,7 +2212,8 @@ button {
     }
 
     .auth-footer {
-        padding: 20px 20px 16px;
+        padding: 18px 20px;
+        margin-bottom: 0;
     }
 
     .footer-content {
@@ -2339,9 +2353,10 @@ button {
     }
 
     .landing-footer {
-        padding: 28px 20px 20px;
+        padding: 24px 20px 18px;
         background: rgba(255, 255, 255, 0.5);
         backdrop-filter: blur(10px);
+        margin-bottom: 0;
     }
 
     .footer-simple {
@@ -2451,6 +2466,7 @@ button {
         text-align: center;
         padding: 20px 24px;
         flex-shrink: 0;
+        margin-bottom: 0;
     }
 
     .landing-footer {
