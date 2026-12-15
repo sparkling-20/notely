@@ -110,12 +110,6 @@ function displayNotes() {
         filteredNotes = filteredNotes.filter(note => note.isPinned);
     } else if (currentFilter === 'favourite') {
         filteredNotes = filteredNotes.filter(note => note.isFavourite);
-    } else if (currentFilter === 'archived') {
-        filteredNotes = filteredNotes.filter(note => note.isArchived);
-        console.log('Archived notes found:', filteredNotes.length);
-    } else {
-        // For 'all', exclude archived notes
-        filteredNotes = filteredNotes.filter(note => !note.isArchived);
     }
 
     console.log('Filtered notes:', filteredNotes.length);
@@ -175,9 +169,6 @@ function displayNotes() {
                 </button>
                 <button type="button" data-action="favourite">
                     ${note.isFavourite ? 'Unfavourite' : 'Favourite'}
-                </button>
-                <button type="button" data-action="archive">
-                    ${note.isArchived ? 'Unarchive' : 'Archive'}
                 </button>
                 <button type="button" data-action="delete">Delete</button>
             </div>
@@ -260,21 +251,6 @@ notesContainer?.addEventListener('click', async event => {
             });
 
             showToast(note.isFavourite ? 'Removed from favourites.' : 'Added to favourites.');
-        }
-
-        if (action === 'archive') {
-            console.log('Archive action triggered for note:', noteId);
-            console.log('Current isArchived status:', note.isArchived);
-            
-            await apiRequest(`/api/notes/${noteId}/${note.isArchived ? 'unarchive' : 'archive'}`, {
-                method: 'PATCH'
-            });
-
-            showToast(note.isArchived ? 'Note restored from archive.' : 'Note archived successfully.');
-            
-            // Reload notes to reflect the change (don't switch tabs)
-            await loadNotes();
-            return;
         }
 
         if (action === 'delete') {

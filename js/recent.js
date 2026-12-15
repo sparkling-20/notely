@@ -96,9 +96,7 @@ function displayNotes() {
     const searchTerm = searchInput?.value.trim().toLowerCase() || '';
     const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
 
-    // Filter recent notes (not archived, within last 7 days)
     let filteredNotes = allNotes.filter(note => 
-        !note.isArchived && 
         new Date(note.createdAt).getTime() >= sevenDaysAgo
     );
 
@@ -161,7 +159,6 @@ function displayNotes() {
                 <button type="button" data-action="favourite">
                     ${note.isFavourite ? 'Unfavourite' : 'Favourite'}
                 </button>
-                <button type="button" data-action="archive">Archive</button>
                 <button type="button" data-action="delete">Delete</button>
             </div>
         </article>
@@ -243,12 +240,9 @@ notesContainer?.addEventListener('click', async event => {
             showToast(note.isFavourite ? 'Removed from favourites.' : 'Added to favourites.');
         }
 
-        if (action === 'archive') {
-            await apiRequest(`/api/notes/${noteId}/${note.isArchived ? 'unarchive' : 'archive'}`, {
                 method: 'PATCH'
             });
 
-            showToast(note.isArchived ? 'Note restored from archive.' : 'Note archived successfully.');
             
             // Reload notes to reflect the change
             await loadNotes();

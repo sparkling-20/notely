@@ -122,14 +122,6 @@ function displayNotes() {
         filteredNotes = filteredNotes.filter(note => note.isFavourite);
     }
 
-    if (currentFilter === 'archived') {
-        filteredNotes = filteredNotes.filter(note => note.isArchived);
-    } else if (currentFilter !== 'all') {
-        filteredNotes = filteredNotes.filter(note => !note.isArchived);
-    } else {
-        filteredNotes = filteredNotes.filter(note => !note.isArchived);
-    }
-
     if (searchTerm) {
         filteredNotes = filteredNotes.filter(note =>
             `${note.title} ${note.content} ${note.category || ''} ${(note.tags || []).join(' ')}`
@@ -174,9 +166,6 @@ function displayNotes() {
                 <button type="button" data-action="favourite">
                     ${note.isFavourite ? 'Unfavourite' : 'Favourite'}
                 </button>
-                <button type="button" data-action="archive">
-                    ${note.isArchived ? 'Unarchive' : 'Archive'}
-                </button>
                 <button type="button" data-action="duplicate">Duplicate</button>
                 <button type="button" data-action="delete">Delete</button>
             </div>
@@ -197,29 +186,25 @@ function escapeHTML(value = '') {
 
 // Update dashboard summary
 function updateSummary() {
-    const activeNotes = allNotes.filter(note => !note.isArchived);
-    const totalAllNotes = allNotes.length; // Total including archived
-
     const totalNotes = document.getElementById('total-notes');
     const recentNotes = document.getElementById('recent-notes-count');
     const totalCategories = document.getElementById('total-categories');
 
     if (totalNotes) {
-        // Show total notes including archived
-        totalNotes.textContent = totalAllNotes;
+        totalNotes.textContent = allNotes.length;
     }
 
     if (recentNotes) {
         const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
 
-        recentNotes.textContent = activeNotes.filter(note =>
+        recentNotes.textContent = allNotes.filter(note =>
             new Date(note.createdAt).getTime() >= sevenDaysAgo
         ).length;
     }
 
     if (totalCategories) {
         const categories = new Set(
-            activeNotes.map(note => note.category).filter(Boolean)
+            allNotes.map(note => note.category).filter(Boolean)
         );
 
         totalCategories.textContent = categories.size;
@@ -229,7 +214,7 @@ function updateSummary() {
 
     if (categoriesContainer) {
         const categories = [...new Set(
-            activeNotes.map(note => note.category).filter(Boolean)
+            allNotes.map(note => note.category).filter(Boolean)
         )];
 
         categoriesContainer.innerHTML = categories.length
@@ -242,11 +227,11 @@ function updateSummary() {
     const statisticsContainer = document.getElementById('statistics-container');
 
     if (statisticsContainer) {
-        const pinned = activeNotes.filter(note => note.isPinned).length;
-        const favourite = activeNotes.filter(note => note.isFavourite).length;
+        const pinned = allNotes.filter(note => note.isPinned).length;
+        const favourite = allNotes.filter(note => note.isFavourite).length;
 
         statisticsContainer.innerHTML = `
-            <p>Total active notes: ${activeNotes.length}</p>
+            <p>Total notes: ${allNotes.length}</p>
             <p>Pinned notes: ${pinned}</p>
             <p>Favourite notes: ${favourite}</p>
         `;
@@ -386,12 +371,9 @@ notesContainer?.addEventListener('click', async event => {
             showToast(note.isFavourite ? 'Removed from favourites.' : 'Added to favourites.');
         }
 
-        if (action === 'archive') {
-            await apiRequest(`/api/notes/${noteId}/${note.isArchived ? 'unarchive' : 'archive'}`, {
                 method: 'PATCH'
             });
 
-            showToast(note.isArchived ? 'Note restored from archive.' : 'Note archived successfully.');
             
             // Reload notes to reflect the change
             await loadNotes();
