@@ -806,7 +806,7 @@ button {
 /* Footer */
 .landing-footer {
     background: transparent;
-    padding: 40px 60px 32px;
+    padding: 40px 60px 24px;
     position: relative;
     z-index: 10;
     margin-top: auto;
@@ -2339,7 +2339,7 @@ button {
     }
 
     .landing-footer {
-        padding: 28px 20px 24px;
+        padding: 28px 20px 20px;
         background: rgba(255, 255, 255, 0.5);
         backdrop-filter: blur(10px);
     }
